@@ -1,0 +1,17 @@
+create database dmcdb;
+
+use dmcdb;
+
+create table Employee(No int primary key auto_increment, 
+					  Name varchar(50), 
+                      Address varchar(50))
+
+
+insert into employee(Name, Address) 
+values('mahesh', 'pune');
+insert into employee(Name, Address) 
+values('nilesh', 'panji');
+insert into employee(Name, Address) 
+values('sameer', 'kolkata');
+insert into employee(Name, Address) 
+values('rohan', 'aligadh');

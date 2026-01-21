@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Demo DOM</title>
+  </head>
+  <body>
+    <center>
+      <button onclick="DoSomething()">Click Me</button>
+      <hr />
+      <div
+        id="myDiv"
+        style="height: 300px; width: 300px; background-color: skyblue"
+      ></div>
+    </center>
+
+    <script>
+      var rotationAngle = 0;
+      function DoSomething() {
+        var refTomyDiv = document.getElementById("myDiv");
+        rotationAngle = rotationAngle + 10;
+        refTomyDiv.style.rotate = rotationAngle + "deg";
+      }
+    </script>
+  </body>
+</html>

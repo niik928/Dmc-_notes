@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- <video
+      src="https://media.w3.org/2010/05/sintel/trailer.mp4"
+      style="height: 200px; width: 200px"
+      autoplay
+      controls
+    ></video> -->
+
+    <center>
+      <video
+        id="testVideo"
+        src="https://media.w3.org/2010/05/sintel/trailer.mp4"
+        style="height: 200px; width: 200px"
+      ></video>
+
+      <!-- <button onclick="Play()">Click Me To Play Video</button> -->
+      <br />
+      <button onclick="Play()">
+        <img src="trailer.png" style="height: 100px; width: 150px" />
+      </button>
+    </center>
+    <script>
+      function Play() {
+        var refTotestVideo = document.getElementById("testVideo");
+        // refTotestVideo.src = ""
+        refTotestVideo.play();
+      }
+    </script>
+  </body>
+</html>

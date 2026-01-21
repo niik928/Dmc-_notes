@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <link rel="stylesheet" href="bootstrap.min.css" />
+    <script src="jquery-3.7.1.min.js"></script>
+    <script src="bootstrap.min.js"></script>
+  </head>
+  <body class="container">
+    <center>
+      <h1>Login Here</h1>
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <tr>
+            <td>UserName</td>
+            <td>
+              <input type="text" id="txtUserName" />
+            </td>
+          </tr>
+
+          <tr>
+            <td>Password</td>
+            <td>
+              <input type="password" id="txtPassword" />
+            </td>
+          </tr>
+          <tr>
+            <td colspan="2">
+              <button onclick="SignIn()" class="btn btn-primary">
+                Sign In
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="2" style="color: red">
+              <div class="alert" id="divMessage"></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </center>
+    <script>
+      var url = `http://localhost:9898/login`;
+      function SignIn() {
+        var refTotxtUserName = document.getElementById("txtUserName");
+        var refTotxtPassword = document.getElementById("txtPassword");
+
+        var credentials = {
+          userName: window.btoa(refTotxtUserName.value),
+          password: window.btoa(refTotxtPassword.value),
+        };
+
+        var helper = new XMLHttpRequest();
+        helper.onreadystatechange = () => {
+          if (helper.readyState == 4 && helper.status == 200) {
+            var reply = JSON.parse(helper.responseText);
+            if (reply.token != null) {
+              debugger;
+              sessionStorage.setItem("token", reply.token);
+              window.location.href = "Demo.html";
+            } else {
+              setMessage("Credentials are incorrect!");
+              refTotxtUserName.value = "";
+              refTotxtPassword.value = "";
+            }
+          }
+        };
+        helper.open("POST", url);
+        helper.setRequestHeader("content-type", "application/json");
+
+        debugger;
+        helper.send(JSON.stringify(credentials));
+      }
+
+      function setMessage(message) {
+        var refTodivMessage = document.getElementById("divMessage");
+        refTodivMessage.innerText = message;
+        setTimeout(() => {
+          refTodivMessage.innerText = "";
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>

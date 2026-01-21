@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Document</title>
+  </head>
+  <body>
+    <button onclick="Disturb()">Click Me</button>
+    <button onclick="Start()">Start Queue</button>
+    <script>
+      var counter = 0;
+
+      function Disturb() {
+        alert("i am here for n reason! aise hi");
+      }
+
+      function KeepCounting() {
+        counter = counter + 1;
+        console.log("Counter = " + counter);
+      }
+
+      function Start() {
+        var queueNo = window.setInterval(KeepCounting, 2000);
+        console.log("Queue with no " + queueNo + " created.. ");
+      }
+    </script>
+  </body>
+</html>

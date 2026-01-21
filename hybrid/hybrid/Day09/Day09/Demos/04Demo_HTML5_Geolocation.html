@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Document</title>
+  </head>
+  <body>
+    <center>
+      Lat : <input type="text" id="txtLat" /> <br />Lon :
+      <input type="text" id="txtLon" />
+      <br />
+      <br />
+      <button onclick="TrackMe()">Click Me</button>
+      <br />
+      <a href="" target="_blank" id="locationButton">Visit the location</a>
+    </center>
+
+    <script>
+      function TrackMe() {
+        navigator.geolocation.getCurrentPosition(F1, F2);
+      }
+      var url = ``;
+
+      function F1(result) {
+        debugger;
+        var refTotxtLat = document.getElementById("txtLat");
+        var refTotxtLon = document.getElementById("txtLon");
+        refTotxtLat.value = result.coords.latitude;
+        refTotxtLon.value = result.coords.longitude;
+
+        var url = `https://www.latlong.net/c/?lat=${refTotxtLat.value}&long=${refTotxtLon.value}`;
+
+        var refTolocationButton = document.getElementById("locationButton");
+        refTolocationButton.href = url;
+      }
+
+      function F2(error) {
+        alert("something went wrong!");
+      }
+    </script>
+  </body>
+</html>

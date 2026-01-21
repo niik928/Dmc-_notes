@@ -1,0 +1,11 @@
+npm i -g @ionic/cli
+
+npm install -g @ionic/cli @capacitor/assets
+
+git clone https://gitlab.com/MaheshPanhale/demo-ionic.git demo-ionic
+
+cd demo-ionic 
+
+npm install
+
+ionic serve

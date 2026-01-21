@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Register Here</title>
+  </head>
+  <body>
+    <center>
+      <table>
+        <tr>
+          <td>Name</td>
+          <td>
+            <input type="text" id="txtName" />
+          </td>
+        </tr>
+        <tr>
+          <td>Age</td>
+          <td>
+            <!-- <input type="number" min="18" max="60" id="txtAge" /> -->
+            <input type="text" id="txtAge" />
+          </td>
+        </tr>
+        <tr>
+          <td>Country</td>
+          <td>
+            <select id="cmbCountry">
+              <option value="91">India</option>
+              <option value="1">USA</option>
+              <option value="44">UK</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>Hobbies</td>
+          <td>
+            <select id="cmbHobbies" multiple>
+              <option value="1">Reading</option>
+              <option value="2">Writing</option>
+              <option value="3">Cricket</option>
+              <option value="4">Trekking</option>
+              <option value="5">Swimming</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>Gender</td>
+          <td>
+            <input type="radio" value="1" name="radGender" />Female
+            <input type="radio" value="2" name="radGender" />Male
+            <input type="radio" value="3" name="radGender" />Other
+          </td>
+        </tr>
+        <tr>
+          <td>Password</td>
+          <td>
+            <input type="password" id="txtPassword" />
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <input type="checkbox" id="txtCheckTerms" />
+            I Accept terms & conditions.
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <input type="button" value="Click Me" onclick="Register()" />
+          </td>
+        </tr>
+      </table>
+    </center>
+    <script>
+      function Register() {
+        //Validate and Show Age
+        var refTotxtAge = document.getElementById("txtAge");
+
+        if (refTotxtAge.value != "") {
+          if (isNaN(refTotxtAge.value)) {
+            alert("Only Number Pls!!");
+          } else {
+            // debugger;
+            var age = parseInt(refTotxtAge.value);
+            if (age < 18 || age > 60) {
+              alert("Invalid Age Range");
+            } else {
+              console.log(age);
+            }
+          }
+        } else {
+          alert("Pls Enter Age!");
+        }
+
+        //Show Country Selected
+
+        var refTocmbCountry = document.getElementById("cmbCountry");
+        console.log("Country Code Selected is : " + refTocmbCountry.value);
+
+        //Show Hobbies Selected
+        var refTocmbHobbies = document.getElementById("cmbHobbies");
+        var arrayOfHobbiesSelected = new Array();
+
+        for (var i = 0; i < refTocmbHobbies.options.length; i++) {
+          var option = refTocmbHobbies.options[i];
+          if (option.selected) {
+            arrayOfHobbiesSelected.push(option.value);
+          }
+        }
+
+        console.log("Hobbies selected " + arrayOfHobbiesSelected);
+
+        //Show Gender Selected
+        var genderOptions = document.getElementsByName("radGender");
+
+        var isGenderSelected = false;
+
+        for (var j = 0; j < genderOptions.length; j++) {
+          var option = genderOptions[j];
+          if (option.checked) {
+            isGenderSelected = true;
+            console.log("Gender option selected is " + option.value);
+            break;
+          }
+        }
+
+        if (isGenderSelected == false) {
+          alert("gender selection is compulsory!");
+        }
+
+        //Show password
+        var refTotxtPassword = document.getElementById("txtPassword");
+        console.log(refTotxtPassword.value);
+
+        //Show if terms checkbox is checked or not
+        var refTotxtCheckTerms = document.getElementById("txtCheckTerms");
+
+        console.log("Terms Accepted ? " + refTotxtCheckTerms.checked);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+<html>
+  <head>
+    <title>Demo</title>
+    <script>
+      function Callme() {
+        debugger;
+        var refToTxtName = document.getElementById("txtName");
+        refToTxtName.value = "nilesh";
+      }
+    </script>
+  </head>
+  <body>
+    <center>
+      <input type="text" id="txtName" value="Mahesh" />
+      <input type="button" id="btn" value="Click Me" onclick="Callme()" />
+    </center>
+    <!-- <script>
+      function Callme() {
+        debugger;
+        var refToTxtName = document.getElementById("txtName");
+        refToTxtName.value = "nilesh";
+      }
+    </script> -->
+  </body>
+</html>

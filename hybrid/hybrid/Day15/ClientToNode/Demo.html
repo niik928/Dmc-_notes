@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Client To Node Server</title>
+    <link rel="stylesheet" href="bootstrap.min.css" />
+    <script src="jquery-3.7.1.min.js"></script>
+    <script src="bootstrap.min.js"></script>
+  </head>
+  <body onload="CheckIfTokenExists()">
+    <div class="container">
+      <button onclick="Signout()" class="btn btn-primary">Log out</button>
+      <div class="table-responsive">
+        <table class="table table-bordered" style="margin-top: 20px">
+          <tbody>
+            <tr>
+              <td colspan="2">
+                <input type="hidden" id="txtNo" />
+              </td>
+            </tr>
+            <tr>
+              <td>Name</td>
+              <td>
+                <input type="text" id="txtName" />
+              </td>
+            </tr>
+
+            <tr>
+              <td>Address</td>
+              <td>
+                <input type="text" id="txtAddress" />
+              </td>
+            </tr>
+            <tr>
+              <td colspan="2">
+                <button class="btn btn-primary" id="btnAdd" onclick="Add()">
+                  Add Record
+                </button>
+
+                <button class="btn btn-info" id="btnUpdate" onclick="Update()">
+                  Update Record
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div
+        id="divMessage"
+        class="alert alert-success"
+        style="color: black; font-weight: bolder; opacity: 1"
+      ></div>
+      <div class="table-responsive">
+        <table class="table table-bordered" style="margin-top: 10px">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Name</th>
+              <th>Address</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <script>
+      function Signout() {
+        sessionStorage.removeItem("token");
+        window.location.href = "login.html";
+      }
+      function CheckIfTokenExists() {
+        debugger;
+        var token = sessionStorage.getItem("token");
+        if (token == null || token == undefined) {
+          window.location.href = "login.html";
+        }
+      }
+      var url = `http://localhost:9898/employees`;
+      var isUpdating = false;
+
+      function GetData() {
+        var helper = new XMLHttpRequest();
+        helper.onreadystatechange = () => {
+          if (helper.readyState == 4 && helper.status == 200) {
+            debugger;
+            var result = JSON.parse(helper.responseText);
+            if (result.message != undefined || result.message != null) {
+              alert(result.message);
+              window.location.href = "login.html";
+            } else {
+              var employees = JSON.parse(helper.responseText);
+              var refTotableBody = document.getElementById("tableBody");
+              refTotableBody.innerHTML = "";
+              for (let i = 0; i < employees.length; i++) {
+                let employee = employees[i];
+                var row = `<tr>
+                                <td>${employee.No}</td>
+                                <td>${employee.Name}</td>
+                                <td>${employee.Address}</td>
+                                <td>
+                                    <button class="btn btn-warning" onclick="Edit(${employee.No})">Edit</button>
+                                </td>
+                                 <td>
+                                    <button class="btn btn-danger" onclick="Delete(${employee.No})">Delete</button>
+                                </td>
+                         </tr>`;
+                refTotableBody.innerHTML = refTotableBody.innerHTML + row;
+              }
+            }
+          }
+        };
+        helper.open("GET", url);
+        helper.setRequestHeader(
+          "Authorization",
+          sessionStorage.getItem("token")
+        );
+        helper.send();
+      }
+
+      function Edit(No) {
+        var helper = new XMLHttpRequest();
+        helper.onreadystatechange = () => {
+          if (helper.readyState == 4 && helper.status == 200) {
+            var result = JSON.parse(helper.responseText);
+            if (result.length > 0) {
+              isUpdating = true;
+              ToggleUI();
+              var refToTxtNo = document.getElementById("txtNo");
+              var refToTxtName = document.getElementById("txtName");
+              var refToTxtAddress = document.getElementById("txtAddress");
+
+              var employeeFound = result[0];
+              refToTxtNo.value = No;
+              refToTxtName.value = employeeFound.Name;
+              refToTxtAddress.value = employeeFound.Address;
+            }
+          }
+        };
+        helper.open("GET", url + "/" + No);
+        helper.setRequestHeader(
+          "Authorization",
+          sessionStorage.getItem("token")
+        );
+        helper.send();
+      }
+
+      function Update() {
+        var refToTxtNo = document.getElementById("txtNo");
+        var refToTxtName = document.getElementById("txtName");
+        var refToTxtAddress = document.getElementById("txtAddress");
+
+        var updatedRecord = {
+          Name: refToTxtName.value,
+          Address: refToTxtAddress.value,
+        };
+
+        var recordInStringFormat = JSON.stringify(updatedRecord);
+
+        var helper = new XMLHttpRequest();
+        helper.onreadystatechange = () => {
+          if (helper.readyState == 4 && helper.status == 200) {
+            var result = JSON.parse(helper.responseText);
+            if (
+              result.affectedRows != null ||
+              result.affectedRows != undefined
+            ) {
+              SetMessage("Record Updated!");
+              if (result.affectedRows > 0) {
+                ClearBoxes();
+                isUpdating = false;
+                ToggleUI();
+                GetData();
+              }
+            }
+          }
+        };
+        helper.open("PUT", url + "/" + refToTxtNo.value);
+        helper.setRequestHeader(
+          "Authorization",
+          sessionStorage.getItem("token")
+        );
+        helper.setRequestHeader("content-type", "application/json");
+        helper.send(recordInStringFormat);
+      }
+
+      function Delete(No) {
+        var helper = new XMLHttpRequest();
+        helper.onreadystatechange = () => {
+          if (helper.readyState == 4 && helper.status == 200) {
+            var result = JSON.parse(helper.responseText);
+            SetMessage("Record Deleted!");
+            GetData();
+          }
+        };
+        helper.open("DELETE", url + "/" + No);
+        helper.setRequestHeader(
+          "Authorization",
+          sessionStorage.getItem("token")
+        );
+        helper.send();
+      }
+
+      function Add() {
+        var refToTxtName = document.getElementById("txtName");
+        var refToTxtAddress = document.getElementById("txtAddress");
+
+        var newRecord = {
+          Name: refToTxtName.value,
+          Address: refToTxtAddress.value,
+        };
+
+        var recordInStringFormat = JSON.stringify(newRecord);
+
+        var helper = new XMLHttpRequest();
+        helper.onreadystatechange = () => {
+          if (helper.readyState == 4 && helper.status == 200) {
+            var result = JSON.parse(helper.responseText);
+            if (
+              result.affectedRows != null ||
+              result.affectedRows != undefined
+            ) {
+              SetMessage("Record Added!");
+              if (result.affectedRows > 0) {
+                ClearBoxes();
+                GetData();
+              }
+            }
+          }
+        };
+        helper.open("POST", url);
+        helper.setRequestHeader(
+          "Authorization",
+          sessionStorage.getItem("token")
+        );
+        helper.setRequestHeader("content-type", "application/json");
+        helper.send(recordInStringFormat);
+      }
+
+      function ClearBoxes() {
+        var refToTxtNo = document.getElementById("txtNo");
+        var refToTxtName = document.getElementById("txtName");
+        var refToTxtAddress = document.getElementById("txtAddress");
+        refToTxtNo.value = "";
+        refToTxtName.value = "";
+        refToTxtAddress.value = "";
+      }
+
+      function ToggleUI() {
+        var refToBtnAdd = document.getElementById("btnAdd");
+        var refToBtnUpdate = document.getElementById("btnUpdate");
+
+        if (isUpdating == false) {
+          refToBtnAdd.disabled = null;
+          refToBtnUpdate.disabled = "disabled";
+        } else {
+          refToBtnAdd.disabled = "disabled";
+          refToBtnUpdate.disabled = null;
+        }
+      }
+
+      function SetMessage(message) {
+        var refTodivMessage = document.getElementById("divMessage");
+        refTodivMessage.style.opacity = 1;
+        refTodivMessage.innerText = message;
+        setTimeout(() => {
+          refTodivMessage.style.opacity = 0;
+          refTodivMessage.innerText = "";
+        }, 3000);
+      }
+
+      GetData();
+      ToggleUI();
+    </script>
+  </body>
+</html>

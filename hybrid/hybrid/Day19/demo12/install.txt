@@ -1,0 +1,6 @@
+npm i @testing-library/jest-dom
+npm i @testing-library/react
+
+npm test
+
+JEST, CodeRunner, CHAI, JASMINE, ENZYME, MOCHA

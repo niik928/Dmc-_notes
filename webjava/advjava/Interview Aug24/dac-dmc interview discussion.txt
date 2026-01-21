@@ -1,0 +1,199 @@
+Dependency obj -- provide some functionality
+   - fields of dependent obj
+   - method args
+
+Dependent obj -- use functionality from Dependency for some task.
+
+Example: Drive a Car.
+  // create obj & initialize obj (dep)
+  Car c = new Car();
+  // ...
+  c.setEngine(e);
+  // ...
+  c.setChassis(ch);
+  // ...
+  c.setWheels(w);
+  // invoke business logic
+  c.drive();
+
+Dependency Injection:
+  // create obj & initialize obj (dep) -- spring container
+  c = ctx.getBean(Car.class);
+  // invoke business logic
+  c.drive();
+
+IoC - Inversion of Control
+  * Sw development -- Top down vs Bottom up
+  * Negate a sentense
+  * Dep initialization/injection
+
+IoC -- Principle
+Dep Injection -- Mechanism
+
+=======================================================
+
+Hibernate/JPA entity life cycle
+  JPA -- standard/specification
+  Hibernate -- implementation/provider
+  1. Transient/New
+  2. Peristent/Managed
+  3. Removed
+  4. Detached
+
+=======================================================
+
+Java Servers = Web Server or App Servers
+
+Web Server = Web Container + Other services
+   * Web Container = Servlet engine + JSP engine
+   * Other services = Security + Connection pool + ...
+   * e.g. Tomcat, Jetty, ...
+
+App Server = Web Container + Other services + EJB Container
+   * Web Container = Servlet engine + JSP engine
+   * Other services = Security + Connection pool + ...
+   * EJB Container = EJB components -- scalable business logic components (legacy)
+   * e.g. JBoss, WebLogic, WebSphere, ...
+   
+=======================================================
+
+Thread Pool = Num of threads created in advance
+   - Different task executed by available thread
+   - After completing task -- thread return to pool
+
+Executor Framework = Standard method of creating a Thread Pool
+   - ThreadPoolExecutor, ForkJoinPool, ScheduledThreadPoolExecutor
+   - Create and threads in background that can be used for executing certain tasks (Future).
+
+=======================================================
+
+One To Many --- Customer -- Orders
+  CustomerDao -- findById() --> Customer
+     * SELECT .... FROM customers WHERE id = ?
+  orderList = cust.getOrderList();
+     * SELECT .... FROM orders WHERE custid = ?
+
+=======================================================
+Spring -- Framework
+  * Core --> IoC / Dependency Injection
+  * Modules/Libs --> Security, Web, JDBC, ORM, JPA, Session, Aop, ...
+  * Limitations
+     * Heavy config (XML or Ann)
+     * Versioning (Security version -- Spring version, Hibernate version -- Spring ORM version, ...)
+
+Spring Boot -- 
+  * Not a new framwork (not designed from scratch)
+  * Advantages
+     * Default/Opinionated config (most commonly used components are auto configured)
+     * Starters (collection of Jar dependencies)
+        * Web Starter -- Tomcat + Jackson + Default config + ...
+        * Data JPA -- Hibernate + Hickari + ...
+     * Many pre-created (helper) beans
+     * Versions are auto matched
+     * Easy deployment (dockerable -- embedded web server) 
+
+=======================================================
+
+JDBC -- CallableStatement
+   stmt = con.prepareCall("CALL sp_name(?,?,?)");
+   stmt.setInt(1, var1);     // set in params
+   stmt.setString(2, var2);
+   stmt.registerOutParameter(3, Types.VARCHAR); // register out params
+   //ResultSet rs = stmt.executeQuery() // if returns multiple rows and cols
+   stmt.execute(); // otherwise just execute
+   String result = stmt.getString(3); // get result from out param
+
+Hibernate 6 -- Session -- createProducedureCall() or getNamedProcedureCall()
+
+
+Spring Boot -- DAO interface
+  @Procedure
+  Map<String,Object> callMyProc(int p1, String p2);
+
+In service:
+  map = dao.callMyProc(v1, v2);
+  Sop(map.get("p3"));
+
+=======================================================
+
+@Bean -- on method in @Configuration class -- bean defn method
+  * Creates a bean object and reurn 
+  * bean id = method name
+  * to create beans of pre-defined classes (or not owned by you).
+  * to create multiple beans of the same class (in multiple bean denf methods)
+  
+@Component -- on bean class
+  * Create a bean object
+  * bean id = class name (camel case)
+  * to create beans of user-defined (owned) classes.
+  * to create single bean
+
+=======================================================
+
+Dep Injection
+  * Setter based DI
+  * Constructor based DI
+  * Field based DI
+  * Factory method based DI
+      @Bean
+      SomeClass myBean(OtherClass dep) {
+         // ...
+      }
+
+Dep Injection
+  * Manual DI -- programmer send/set the bean.
+  * Autowiring DI -- container auto choose most appropriate bean avail.
+     * setter based 
+     * field based
+     * constructor based -- single arg ctors are implicitly @Autowired
+
+=======================================================
+
+Relation -- Lazy relns e.g. OneToMany
+  CustomerDao -- findById() --> Customer
+     * SELECT .... FROM customers WHERE id = ?
+     * However Orders are not fetched.
+     * Transaction closed.
+
+  orderList = cust.getOrderList();
+     * Try to execute query to get data from related table
+     * SELECT .... FROM orders WHERE custid = ?
+     * Since tx already closed --> cause LazyInitializationException
+
+Solution1:
+  * Ensure that all related data is fetched in same tx -- e.g. use DTOs in service layer.
+
+Solution2:
+  * fetch=Eager
+  * Needs more memory/time
+
+Solution3:
+  * hibernate.enable_lazy_load_no_trans=true
+  * internally creates a new tx when lazy relns/proxies are accessed. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

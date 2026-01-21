@@ -1,0 +1,153 @@
+How network works?
+ - client, browser, server, port no, server software - apache/ tomcat / live, setting local environment, what browser understands - HTML, CSS, JS, XML, etc etc via content-type & utilities like HTML Parser, JS Engine, CSS Engine etc etc. 
+- Devices in between communication - router , firewall, ISP, Country Level Gateway etc.
+- Entities in between communication - ISP, Domain registrar / agents like GoDaddy, IP Address - Static & Dynamic. 
+- Loopback address: 127.0.0.1 or localhost
+
+-HTML : tags, attributes and events 
+-CSS  : inline, internal & external stylesheet
+        - priority is always to inline
+-Input controls / tags, types 
+-Form : GET (data in header), POST(data in body)
+-validations are needed so JS is needed
+
+- JS: declarations, data types, loops, functional programming: 
+- how to write a class a) literal syntax b) constructor function syntax c) Class Syntax (ES6)
+- Every function always returns 
+- Function can accept a function as parameter
+  - Ex: callback function
+- Hoisting 
+- Closure ** a way to achieve encapsulation           ** other way is writing class with "let variable"
+ 
+- Inheritance : Prototypal Inheritance : __proto__
+- a variable can hold a function
+
+ECMA 6: (2015)
+- let, const
+- arrow function
+- Array functions - map, filter
+- ... or spread operator
+- template literal concept `${data or variable here}`
+- class key word syntax 
+
+DOM Tree
+ - window
+     - alert, btoa, atob, location.href
+     - setTimeout, clearTimeOut,
+     - setInterval, clearInterval
+     - localStorage, sessionStorage
+       -setItem, getItem, removeItem
+
+ - document
+    -getElementById
+    -getElementsByName, TagName, ClassName etc 
+    -attributes referred:
+     value, style, title, innerText, innerHtml etc etc
+
+ - navigator
+     -geolocation
+       - getCurrentPosition - Tracking the Lat/Long
+
+ - history (used in react later)
+ - JSON
+	- parse, stringify
+
+ - XmlHttpRequest
+	- open, send, 
+        - onreadyStateChanged, setRequestHeader  
+
+ - Promise
+	-then, catch
+ - Fetch
+ - Axios is a wrapper over XHR
+
+ - jQuery.js (Why jQuery)
+   - selectors	: id, class, attribute, tag, even,odd
+   - unbind, css, click
+   - jQueryUI
+ - Bootstrap.css
+   -12 column grid concepts
+   -class: col-md-1..12,col-xs-1..12,col-sm-1..12,col-lg-1..12, container, row, jumbotron,btn, btn-primary, warning etc etc
+   -navigation class
+   -responsinator.com
+
+NodeJS
+   - Working 
+   - IO Thereads
+   - NPM command
+   - NPMJS.com
+   - BuiltIn Packages: fs, os, http
+   - using http we tried to build own server
+   - Third party packages
+      - MySQL, Express, config, cors, btoa
+      - JSONWebToken
+   - APIs: GET, POST, PUT,DELETE
+   - Postman
+   - JWT
+   - Express: Routes
+
+React JS
+   - SPA, MPA
+   - npx create-react-app 
+   - npm install, npm start
+   - React Components: Class & Function
+   - Class Component Life Cycle:
+   - render, componentDidMount(FirstTime)
+     [after state change]
+     shouldComponentUpdate, render, componentDidupdate
+   - setState, MAP - UI, TextInputs, onClick
+
+   - Virtual DOM
+
+   - Function Component
+     - Hooks: useState, useEffect, useHistory, 
+              useNavigate, useReducer, useContext
+
+     - props
+     - navigation using react-router-dom
+     - login w.r.t. NODE API + JWT 
+		   + Local/Session Storage
+
+     - Integrated bootstrap in react
+     - Redux Theory & simple demo
+     - packages used: react-router-dom, axios
+
+React-native
+     - npx create-react-native
+     - expo 
+     - structure of expo project
+     - ready made components
+       - View, Text, TextInput, Button, 
+     - Thirdy Party components
+       -react-native-paper, axios, asyncStorage
+       - map, camera etc etc
+     - Navigation, Stack, Authentication using JWT
+     - CRUD ops with NodeJS using Axios
+     - Async, Await
+
+- Intro to Typescript, Camera, IONIC, Loopback4
+   
+ 
+ 
+
+
+
+
+
+ 
+
+   
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+

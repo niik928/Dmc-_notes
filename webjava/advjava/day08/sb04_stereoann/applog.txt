@@ -1,0 +1,6 @@
+Deposit Rs. 4000.0/- in Account 101
+Withdraw Rs. 3000.0/- from Account 101
+Deposit Rs. 4000.0/- in Account 101
+Withdraw Rs. 3000.0/- from Account 101
+Deposit Rs. 4000.0/- in Account 101
+Withdraw Rs. 3000.0/- from Account 101

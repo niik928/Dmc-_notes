@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Demo</title>
+  </head>
+  <body>
+    <br /><br />
+    <center>
+      <table>
+        <tr>
+          <td>Name</td>
+          <td>
+            <input type="text" id="txtName" />
+          </td>
+          <td style="width: 200px">
+            <div id="errorDivForName" style="color: red"></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Address</td>
+          <td>
+            <input type="text" id="txtAddress" />
+          </td>
+          <td style="width: 200px">
+            <div id="errorDivForAddress" style="color: red"></div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <button id="btn" onclick="DoSomething()">Click Me</button>
+          </td>
+        </tr>
+      </table>
+    </center>
+
+    <script>
+      function DoSomething() {
+        debugger;
+        CheckForEmpty("txtName", "errorDivForName", "Name is required.");
+
+        CheckForEmpty(
+          "txtAddress",
+          "errorDivForAddress",
+          "Address is required."
+        );
+      }
+
+      function CheckForEmpty(id, divId, errorMessage) {
+        var refTotxtBox = document.getElementById(id);
+        var refToerrorDiv = document.getElementById(divId);
+
+        if (refTotxtBox.value == "") {
+          refToerrorDiv.innerText = errorMessage;
+        } else {
+          refToerrorDiv.innerText = "";
+          console.log(refTotxtBox.value);
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+1. Create folder called lb-intro
+
+2. npm i -g @loopback/cli
+
+3. lb4 app
+[Just hit enter...enter .. to create a project with default template]
+
+4. cd lb-intro
+
+5. code .
+
+6. lb4 controller
+
+   - Name the controller as Home
+
+7. npm start 
+   - To start the project
+
+8. Type URL in browser: 
+   http://127.0.0.1:3000/Home
+

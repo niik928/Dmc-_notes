@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Demo</title>
+    <link rel="stylesheet" href="bootstrap.min.css" />
+    <script src="jquery-3.7.1.min.js"></script>
+    <script src="bootstrap.min.js"></script>
+
+    <!-- <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css"
+    />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/js/bootstrap.min.js"></script> -->
+  </head>
+  <body>
+    <div class="container">
+      <nav class="navbar navbar-default" role="navigation">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <div class="navbar-header">
+          <button
+            type="button"
+            class="navbar-toggle"
+            data-toggle="collapse"
+            data-target=".navbar-ex1-collapse"
+          >
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="#">Title</a>
+        </div>
+
+        <!-- Collect the nav links, forms, and other content for toggling -->
+        <div class="collapse navbar-collapse navbar-ex1-collapse">
+          <ul class="nav navbar-nav">
+            <li class="active"><a href="#">Link</a></li>
+            <li><a href="#">Link</a></li>
+          </ul>
+          <form class="navbar-form navbar-left" role="search">
+            <div class="form-group">
+              <input type="text" class="form-control" placeholder="Search" />
+            </div>
+            <button type="submit" class="btn btn-default">Submit</button>
+          </form>
+          <ul class="nav navbar-nav navbar-right">
+            <li><a href="#">Link</a></li>
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown"
+                >Dropdown <b class="caret"></b
+              ></a>
+              <ul class="dropdown-menu">
+                <li><a href="#">Action</a></li>
+                <li><a href="#">Another action</a></li>
+                <li><a href="#">Something else here</a></li>
+                <li><a href="#">Separated link</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <!-- /.navbar-collapse -->
+      </nav>
+
+      <div class="row" id="mycontainer" style="margin-top: 50px"></div>
+    </div>
+    <script>
+      var helper = new XMLHttpRequest();
+      helper.onreadystatechange = () => {
+        if (helper.readyState == 4 && helper.status == 200) {
+          var result = JSON.parse(helper.responseText);
+          var users = result.data;
+
+          var refToContainerDIV = document.getElementById("mycontainer");
+
+          for (var i = 0; i < users.length; i++) {
+            var user = users[i];
+            var recordInDiv = `<div class="col-md-3" style="border: 2px solid tomato; 
+                                    padding: 4px; margin:10px">
+                                    <center>
+                                        <h3>${user.first_name} ${user.last_name}</h3>
+                                        <img
+                                        class="img-responsive"
+                                        src="${user.avatar}"
+                                        />
+                                    </center>
+                                </div>`;
+            refToContainerDIV.innerHTML =
+              refToContainerDIV.innerHTML + recordInDiv;
+          }
+        }
+      };
+      helper.open("GET", "https://reqres.in/api/users");
+      helper.send();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Demo DOM</title>
+  </head>
+  <body>
+    <center>
+      <button onclick="DoSomething()">Click Me</button>
+      <hr />
+      <div
+        id="myDiv"
+        style="height: 300px; width: 300px; background-color: yellow"
+        onmouseover="Flip()"
+        onmouseout="Flop()"
+      ></div>
+    </center>
+
+    <script>
+      function DoSomething() {
+        var refTomyDiv = document.getElementById("myDiv");
+        refTomyDiv.style.backgroundColor = "red";
+      }
+
+      function Flip() {
+        var refTomyDiv = document.getElementById("myDiv");
+        refTomyDiv.style.backgroundColor = "red";
+      }
+
+      function Flop() {
+        var refTomyDiv = document.getElementById("myDiv");
+        refTomyDiv.style.backgroundColor = "yellow";
+      }
+    </script>
+  </body>
+</html>

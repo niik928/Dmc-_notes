@@ -1,0 +1,16 @@
+.header{
+    height: 50px;
+    width: 100%;
+    background-color: orange;
+}
+
+.footer {
+    height: 50px;
+    width: 100%;
+    background-color: greenyellow;
+}
+
+.logoutStyle{
+    float: right;
+    padding-right: 50px;
+}

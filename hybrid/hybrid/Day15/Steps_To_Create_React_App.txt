@@ -1,0 +1,8 @@
+0: create a folder named ReactDemos. 
+   Open command prompt with same folder.
+1. npm i create-react-app
+2. npx create-react-app 01demo
+3. cd 01demo
+4. code .
+5. npm i web-vitals --save-dev 
+6. npm start

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function GetMeSomething() {
+        var counter = 0;
+
+        var keepCounting = function () {
+          counter = counter + 1;
+          return counter;
+        };
+
+        return keepCounting;
+      }
+
+      var CountMe = GetMeSomething();
+      console.log(CountMe());
+      console.log(CountMe());
+      console.log(CountMe());
+      console.log(CountMe());
+      console.log(CountMe());
+    </script>
+  </body>
+</html>

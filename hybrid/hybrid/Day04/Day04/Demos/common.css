@@ -1,0 +1,11 @@
+/* External Style Sheet */
+.A {
+    height: 100px;
+    width: 200px;
+    background-color: green;
+    margin: 5px;
+}
+
+.B {
+    background-color: pink;
+}

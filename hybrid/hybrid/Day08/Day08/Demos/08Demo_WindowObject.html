@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Document</title>
+  </head>
+  <body>
+    <img src="car.jpeg" id="myCar" style="position: absolute; left: 0px" />
+    <div
+      id="div2"
+      style="
+        height: 100px;
+        width: 1500px;
+        background-color: black;
+        position: absolute;
+        top: 125px;
+      "
+    ></div>
+
+    <button style="position: absolute; top: 250px" onclick="StartMoving()">
+      Move
+    </button>
+
+    <button
+      style="position: absolute; top: 250px; left: 200px"
+      onclick="Stop()"
+    >
+      Stop
+    </button>
+    <script>
+      var counter = 0;
+
+      var refToMyCar = document.getElementById("myCar");
+      var arrayOfQueueNumbers = new Array();
+
+      function KeepCounting() {
+        counter = counter + 1;
+        refToMyCar.style.left = counter + "px";
+
+        // if (counter == 200) {
+        //   refToMyCar.style.opacity = 0;
+        // }
+        // if (counter == 500) {
+        //   refToMyCar.style.opacity = 1;
+        // }
+      }
+      function StartMoving() {
+        var queueNo = setInterval(KeepCounting, 100);
+        console.log("Queue Started with No " + queueNo);
+        arrayOfQueueNumbers.push(queueNo);
+      }
+
+      function Stop() {
+        for (var i = 0; i < arrayOfQueueNumbers.length; i++) {
+          var queueNoToRemove = arrayOfQueueNumbers[i];
+          clearInterval(queueNoToRemove);
+        }
+      }
+    </script>
+  </body>
+</html>

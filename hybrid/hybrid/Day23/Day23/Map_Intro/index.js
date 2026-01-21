@@ -1,0 +1,10 @@
+import { registerRootComponent } from 'expo';
+// import Launcher from './screens/Launcher';
+import Uploader from './screens/Uploader';
+import TestMap from './screens/TestMap';
+// import Registration from './screens/Registration';
+// import Home from './screens/Home';
+//import DemoStorage from './screens/DemoStorage';
+// import App from './App';
+// registerRootComponent(Uploader);
+registerRootComponent(TestMap);

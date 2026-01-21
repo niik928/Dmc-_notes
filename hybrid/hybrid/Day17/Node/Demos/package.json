@@ -1,0 +1,23 @@
+{
+  "name": "demos",
+  "version": "1.0.0",
+  "description": "some test project",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "mahesh",
+    "sunbeam"
+  ],
+  "author": "mahesh panhale",
+  "license": "ISC",
+  "dependencies": {
+    "config": "^3.3.12",
+    "cors": "^2.8.5",
+    "demos": "file:",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql": "^2.18.1"
+  }
+}
